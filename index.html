@@ -56,37 +56,89 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-    padding: 14px 28px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+    background: var(--accent-bg);
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--accent-line);
+    padding: 18px 28px 20px 28px;
   }
-  #ivf-resource-shop .ivf-aff-label {
+  #ivf-resource-shop .ivf-aff-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 0;
+  }
+  #ivf-resource-shop .ivf-aff-desc {
     font-size: 13px;
     color: var(--ink-soft);
-    white-space: nowrap;
+    margin: 3px 0 12px 0;
   }
   #ivf-resource-shop .ivf-aff-btns {
-    display: flex;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
   #ivf-resource-shop .ivf-aff-btn {
-    border: 1px solid var(--line);
-    background: var(--paper-card);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    border: 2px solid var(--accent-line);
+    background: #fff;
     color: var(--ink);
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-family: inherit;
     cursor: pointer;
     transition: background .15s, color .15s, border-color .15s;
   }
+  #ivf-resource-shop .ivf-aff-btn:hover { border-color: var(--accent); }
+  #ivf-resource-shop .ivf-aff-radio {
+    flex: 0 0 20px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid #B5C9BB;
+    background: #fff;
+    position: relative;
+  }
+  #ivf-resource-shop .ivf-aff-btn.active .ivf-aff-radio {
+    border-color: #fff;
+    background: var(--accent);
+  }
+  #ivf-resource-shop .ivf-aff-btn.active .ivf-aff-radio::after {
+    content: '';
+    position: absolute;
+    left: 3px; top: 3px; right: 3px; bottom: 3px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  #ivf-resource-shop .ivf-aff-text b {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  #ivf-resource-shop .ivf-aff-text span {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 1px;
+  }
   #ivf-resource-shop .ivf-aff-btn.active {
     background: var(--accent);
-    color: #fff;
     border-color: var(--accent);
+    color: #fff;
+  }
+  #ivf-resource-shop .ivf-aff-btn.active .ivf-aff-text span { color: rgba(255,255,255,.85); }
+  #ivf-resource-shop .ivf-aff.compact { padding: 8px 28px 10px 28px; }
+  #ivf-resource-shop .ivf-aff.compact .ivf-aff-title,
+  #ivf-resource-shop .ivf-aff.compact .ivf-aff-desc,
+  #ivf-resource-shop .ivf-aff.compact .ivf-aff-text span { display: none; }
+  #ivf-resource-shop .ivf-aff.compact .ivf-aff-btn { padding: 8px 12px; }
+  @media (max-width: 480px) {
+    #ivf-resource-shop .ivf-aff { padding-left: 16px; padding-right: 16px; }
+    #ivf-resource-shop .ivf-aff.compact { padding-left: 16px; padding-right: 16px; }
+    #ivf-resource-shop .ivf-aff-btn { padding: 10px 10px; gap: 8px; }
+    #ivf-resource-shop .ivf-aff-text b { font-size: 14px; }
   }
   #ivf-resource-shop section {
     padding: 40px 28px;
@@ -269,6 +321,31 @@
   }
   #ivf-resource-shop .ivf-book-cover-tall {
     aspect-ratio: 1512 / 2220;
+  }
+  /* per-book theme colors (from the small shape on each cover) */
+  #ivf-resource-shop .ivf-theme-1 { --tc:#EDCFAE; --tc-bg:#FBF4EA; --tc-ink:#A06A2A; }
+  #ivf-resource-shop .ivf-theme-2 { --tc:#CFD1BB; --tc-bg:#F5F6EF; --tc-ink:#6B7344; }
+  #ivf-resource-shop .ivf-theme-3 { --tc:#95A6C4; --tc-bg:#EFF2F8; --tc-ink:#3F5E94; }
+  #ivf-resource-shop .ivf-theme-4 { --tc:#DFB9B2; --tc-bg:#FBF1EF; --tc-ink:#A5605F; }
+  #ivf-resource-shop .ivf-theme-1, #ivf-resource-shop .ivf-theme-2,
+  #ivf-resource-shop .ivf-theme-3, #ivf-resource-shop .ivf-theme-4 {
+    border-color: var(--tc);
+    display: flex;
+    flex-direction: column;
+  }
+  #ivf-resource-shop .ivf-theme-1 .ivf-book-body, #ivf-resource-shop .ivf-theme-2 .ivf-book-body,
+  #ivf-resource-shop .ivf-theme-3 .ivf-book-body, #ivf-resource-shop .ivf-theme-4 .ivf-book-body {
+    flex: 1;
+  }
+  #ivf-resource-shop .ivf-theme-1 .ivf-book-body, #ivf-resource-shop .ivf-theme-2 .ivf-book-body,
+  #ivf-resource-shop .ivf-theme-3 .ivf-book-body, #ivf-resource-shop .ivf-theme-4 .ivf-book-body {
+    background: var(--tc-bg);
+    border-top: 12px solid var(--tc);
+    padding-top: 14px;
+  }
+  #ivf-resource-shop .ivf-theme-1 .ivf-book-sub, #ivf-resource-shop .ivf-theme-2 .ivf-book-sub,
+  #ivf-resource-shop .ivf-theme-3 .ivf-book-sub, #ivf-resource-shop .ivf-theme-4 .ivf-book-sub {
+    color: var(--tc-ink);
   }
   #ivf-resource-shop .ivf-book-sub {
     font-size: 12px;
@@ -484,10 +561,17 @@
 </div>
 
 <div class="ivf-aff">
-  <span class="ivf-aff-label">받으시는 분 소속</span>
+  <p class="ivf-aff-title">먼저, 받으시는 분의 소속을 선택해 주세요</p>
+  <p class="ivf-aff-desc">선택한 소속에 맞는 가격이 아래에 자동으로 표시돼요.</p>
   <div class="ivf-aff-btns">
-    <button class="ivf-aff-btn active" data-aff="general" onclick="ivfShop.setAff('general', this)">졸업생 · 일반</button>
-    <button class="ivf-aff-btn" data-aff="member" onclick="ivfShop.setAff('member', this)">IVF 학생 · 간사</button>
+    <button class="ivf-aff-btn active" data-aff="general" onclick="ivfShop.setAff('general', this)">
+      <span class="ivf-aff-radio"></span>
+      <span class="ivf-aff-text"><b>졸업생 · 일반</b><span>정가 기준</span></span>
+    </button>
+    <button class="ivf-aff-btn" data-aff="member" onclick="ivfShop.setAff('member', this)">
+      <span class="ivf-aff-radio"></span>
+      <span class="ivf-aff-text"><b>IVF 학생 · 간사</b><span>할인가 적용</span></span>
+    </button>
   </div>
 </div>
 
@@ -499,7 +583,7 @@
   </div>
 
   <div class="ivf-books-row ivf-books-row-4">
-    <div class="ivf-book">
+    <div class="ivf-book ivf-theme-1">
       <div class="ivf-book-cover ivf-book-cover-tall"><img src="covers/lead1.jpg" alt="부르심" style="width:100%;height:100%;object-fit:cover;"></div>
       <div class="ivf-book-body">
         <div class="ivf-book-name">부르심</div>
@@ -514,7 +598,7 @@
       </div>
     </div>
 
-    <div class="ivf-book">
+    <div class="ivf-book ivf-theme-2">
       <div class="ivf-book-cover ivf-book-cover-tall"><img src="covers/lead2.jpg" alt="공동체" style="width:100%;height:100%;object-fit:cover;"></div>
       <div class="ivf-book-body">
         <div class="ivf-book-name">공동체</div>
@@ -529,7 +613,7 @@
       </div>
     </div>
 
-    <div class="ivf-book">
+    <div class="ivf-book ivf-theme-3">
       <div class="ivf-book-cover ivf-book-cover-tall"><img src="covers/lead3.jpg" alt="그림자" style="width:100%;height:100%;object-fit:cover;"></div>
       <div class="ivf-book-body">
         <div class="ivf-book-name">그림자</div>
@@ -544,7 +628,7 @@
       </div>
     </div>
 
-    <div class="ivf-book">
+    <div class="ivf-book ivf-theme-4">
       <div class="ivf-book-cover ivf-book-cover-tall"><img src="covers/lead4.jpg" alt="자라남" style="width:100%;height:100%;object-fit:cover;"></div>
       <div class="ivf-book-body">
         <div class="ivf-book-name">자라남</div>
@@ -1006,6 +1090,13 @@
   ['ivf-r-name','ivf-r-org','ivf-r-phone','ivf-r-address','ivf-r-pdf-email'].forEach(function(id){
     document.getElementById(id).addEventListener('input', refreshOrderText);
   });
+
+  var affBar = document.querySelector('#ivf-resource-shop .ivf-aff');
+  function updateAffCompact(){
+    if(!affBar) return;
+    affBar.classList.toggle('compact', affBar.getBoundingClientRect().top <= 0 && window.scrollY > 200);
+  }
+  window.addEventListener('scroll', updateAffCompact, { passive:true });
 
   renderBooklets();
   updatePriceLabels();
